@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>312 South 51st — Dundee, Omaha</title>
+<meta name="description" content="A 1924 Tudor in Dundee. Four bedrooms, original woodwork, garden patio. Offered at $478,500." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1c1815;
+  --char: #2e2823;
+  --bark: #6a6058;
+  --mist: #a59e95;
+  --line: #ddd6c9;
+  --linen: #ede5d6;
+  --cream: #f4ecdd;
+  --paper: #f9f3e6;
+  --rust: #b25c3e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Onest', -apple-system, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "ss03";
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* ============== NAV ============== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.25rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(249, 243, 230, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.nav-brand {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.nav-brand .num {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15rem;
+  margin-right: 0.15rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.25rem;
+  font-size: 0.875rem;
+  color: var(--bark);
+}
+
+.nav-links a:hover { color: var(--ink); }
+
+.nav-cta {
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 2px;
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  nav { padding: 1rem 1.5rem; }
+}
+
+/* ============== HERO ============== */
+.hero {
+  height: 88vh;
+  min-height: 580px;
+  position: relative;
+  background-image: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.5) 100%),
+    url('https://images.pexels.com/photos/280222/pexels-photo-280222.jpeg?auto=compress&cs=tinysrgb&w=2400');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  color: var(--paper);
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2.5rem 3.5rem;
+}
+
+.hero-eyebrow {
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: 2rem;
+  max-width: 800px;
+}
+
+.hero h1 .it {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(255,255,255,0.25);
+  padding-top: 1.25rem;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .hero { height: 80vh; }
+  .hero-content { padding: 0 1.5rem 2.5rem; }
+  .hero-meta { gap: 1.25rem 2rem; padding-top: 1rem; font-size: 0.85rem; }
+}
+
+/* ============== INTRO (short) ============== */
+.intro {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 6rem 2.5rem 4rem;
+}
+
+.intro p {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--char);
+  letter-spacing: -0.005em;
+}
+
+.intro p .it {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 768px) {
+  .intro { padding: 4rem 1.5rem 3rem; }
+  .intro p { font-size: 1.1rem; }
+}
+
+/* ============== GALLERY ============== */
+.gallery {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+.gallery-item {
+  overflow: hidden;
+  background: var(--linen);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-item:hover img { transform: scale(1.04); }
+
+.gi-1 { grid-column: span 7; aspect-ratio: 4 / 3; }
+.gi-2 { grid-column: span 5; aspect-ratio: 4 / 5; }
+.gi-3 { grid-column: span 5; aspect-ratio: 1 / 1; }
+.gi-4 { grid-column: span 7; aspect-ratio: 16 / 11; }
+.gi-5 { grid-column: span 12; aspect-ratio: 21 / 9; }
+
+@media (max-width: 768px) {
+  .gallery { padding: 0 1.5rem; gap: 0.6rem; }
+  .gi-1, .gi-2, .gi-3, .gi-4, .gi-5 {
+    grid-column: span 12;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ============== HIGHLIGHTS ============== */
+.highlights {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8rem 2.5rem;
+}
+
+.highlights-header {
+  margin-bottom: 4rem;
+  max-width: 700px;
+}
+
+.highlights-header h2 {
+  font-size: clamp(1.875rem, 3.5vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.highlights-header h2 .it {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem 2.5rem;
+}
+
+.highlight {
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+
+.highlight-num {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--rust);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.highlight h3 {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.highlight p {
+  font-size: 0.925rem;
+  color: var(--bark);
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .highlights { padding: 5rem 1.5rem; }
+  .highlights-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+}
+
+@media (max-width: 600px) {
+  .highlights-grid { grid-template-columns: 1fr; }
+}
+
+/* ============== FULL-WIDTH IMAGE BREAK ============== */
+.image-break {
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 768px) {
+  .image-break { aspect-ratio: 4 / 3; }
+}
+
+/* ============== NEIGHBORHOOD ============== */
+.neighborhood {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8rem 2.5rem;
+}
+
+.neigh-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.neigh-grid h2 {
+  font-size: clamp(1.875rem, 3.5vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.neigh-grid h2 .it {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+}
+
+.neigh-grid > div:first-child p {
+  font-size: 1rem;
+  color: var(--bark);
+  line-height: 1.65;
+}
+
+.places { display: grid; gap: 0; }
+
+.place {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.place:first-child { border-top: 1px solid var(--line); }
+
+.place-time {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--rust);
+  letter-spacing: -0.01em;
+}
+
+.place h4 {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  margin-bottom: 0.2rem;
+}
+
+.place p {
+  font-size: 0.875rem;
+  color: var(--bark);
+}
+
+@media (max-width: 900px) {
+  .neighborhood { padding: 5rem 1.5rem; }
+  .neigh-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .place { grid-template-columns: 70px 1fr; gap: 1rem; }
+  .place-time { font-size: 1.25rem; }
+}
+
+/* ============== AGENT / CONTACT ============== */
+.contact-section {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 7rem 2.5rem;
+}
+
+.contact-inner { max-width: 1280px; margin: 0 auto; }
+
+.contact-header {
+  margin-bottom: 4rem;
+  max-width: 600px;
+}
+
+.contact-header h2 {
+  font-size: clamp(1.875rem, 3.5vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--paper);
+}
+
+.contact-header h2 .it {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.agent-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 1.5rem;
+}
+
+.agent-name {
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.25rem;
+  color: var(--paper);
+}
+
+.agent-name .it {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.65rem;
+}
+
+.agent-title {
+  font-size: 0.9rem;
+  color: rgba(249, 243, 230, 0.6);
+  margin-bottom: 1.25rem;
+}
+
+.agent-contact {
+  border-top: 1px solid rgba(249, 243, 230, 0.15);
+  padding-top: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: rgba(249, 243, 230, 0.85);
+}
+
+/* form */
+form { padding: 0; }
+
+form h3 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 1.75rem;
+  color: var(--paper);
+  letter-spacing: -0.01em;
+}
+
+.form-group { margin-bottom: 1rem; }
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  color: rgba(249, 243, 230, 0.65);
+  margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.8rem 0;
+  border: none;
+  border-bottom: 1px solid rgba(249, 243, 230, 0.25);
+  background: transparent;
+  font-family: 'Onest', sans-serif;
+  font-size: 0.95rem;
+  color: var(--paper);
+  transition: border-color 0.2s;
+}
+
+.form-group input::placeholder { color: rgba(249, 243, 230, 0.3); }
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-bottom-color: var(--paper);
+}
+
+.form-group select { color: var(--paper); }
+.form-group select option { color: var(--ink); }
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 70px;
+  font-family: 'Onest', sans-serif;
+}
+
+.form-submit {
+  margin-top: 1.5rem;
+  padding: 0.95rem 2.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: none;
+  font-family: 'Onest', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+.form-submit:hover { opacity: 0.85; }
+
+@media (max-width: 900px) {
+  .contact-section { padding: 5rem 1.5rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+}
+
+/* ============== FOOTER ============== */
+footer {
+  background: var(--ink);
+  color: rgba(249, 243, 230, 0.6);
+  padding: 2.5rem 2.5rem 2rem;
+  border-top: 1px solid rgba(249, 243, 230, 0.1);
+}
+
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-brand {
+  font-weight: 500;
+  color: rgba(249, 243, 230, 0.85);
+}
+
+.footer-brand .num {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+}
+
+.spec-note {
+  background: rgba(249, 243, 230, 0.04);
+  padding: 1rem 1.25rem;
+  margin-top: 1.5rem;
+  font-size: 0.78rem;
+  color: rgba(249, 243, 230, 0.5);
+  line-height: 1.6;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.spec-note strong { color: rgba(249, 243, 230, 0.7); font-weight: 500; }
+
+@media (max-width: 768px) {
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand"><span class="num">312</span> South 51st</div>
+  <div class="nav-links">
+    <a href="#gallery">Gallery</a>
+    <a href="#highlights">Highlights</a>
+    <a href="#neighborhood">Neighborhood</a>
+  </div>
+  <a href="#contact" class="nav-cta">Schedule a visit</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Dundee · Omaha, Nebraska</div>
+    <h1>A 1924 Tudor on a quiet, <span class="it">tree-lined</span> block.</h1>
+    <div class="hero-meta">
+      <span>4 Beds</span>
+      <span>2.5 Baths</span>
+      <span>2,840 Sq Ft</span>
+      <span>$478,500</span>
+    </div>
+  </div>
+</header>
+
+<section class="intro">
+  <p>Original oak floors. Updated kitchen. Brick patio out back. <span class="it">A house with good bones</span> and very few projects left.</p>
+</section>
+
+<section id="gallery" class="gallery">
+  <div class="gi-1">
+    <div class="gallery-item">
+      <img src="https://images.pexels.com/photos/2079246/pexels-photo-2079246.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Tudor exterior" loading="lazy" />
+    </div>
+  </div>
+  <div class="gi-2">
+    <div class="gallery-item">
+      <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Living room with built-ins" loading="lazy" />
+    </div>
+  </div>
+  <div class="gi-3">
+    <div class="gallery-item">
+      <img src="https://images.pexels.com/photos/2724748/pexels-photo-2724748.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Kitchen" loading="lazy" />
+    </div>
+  </div>
+  <div class="gi-4">
+    <div class="gallery-item">
+      <img src="https://images.pexels.com/photos/1080696/pexels-photo-1080696.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Dining room" loading="lazy" />
+    </div>
+  </div>
+  <div class="gi-5">
+    <div class="gallery-item">
+      <img src="https://images.pexels.com/photos/2693529/pexels-photo-2693529.jpeg?auto=compress&cs=tinysrgb&w=2400" alt="Backyard patio" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<section id="highlights" class="highlights">
+  <div class="highlights-header">
+    <h2>Recently <span class="it">updated</span>, gently kept.</h2>
+  </div>
+  <div class="highlights-grid">
+    <div class="highlight">
+      <span class="highlight-num">i</span>
+      <h3>Kitchen, 2017</h3>
+      <p>Walls opened to the dining room. Shaker cabinets, soapstone counters, gas range.</p>
+    </div>
+    <div class="highlight">
+      <span class="highlight-num">ii</span>
+      <h3>Roof &amp; gutters, 2021</h3>
+      <p>30-year shingles. Copper-finish gutters. Full tear-off and inspection.</p>
+    </div>
+    <div class="highlight">
+      <span class="highlight-num">iii</span>
+      <h3>Refinished oak floors</h3>
+      <p>Original 1924 quarter-sawn oak, refinished in natural wax-oil.</p>
+    </div>
+    <div class="highlight">
+      <span class="highlight-num">iv</span>
+      <h3>HVAC, 2019</h3>
+      <p>High-efficiency furnace, central A/C, two-zone smart thermostat.</p>
+    </div>
+    <div class="highlight">
+      <span class="highlight-num">v</span>
+      <h3>Garden patio</h3>
+      <p>Reclaimed brick. String-light pergola. Raised beds and a Japanese maple.</p>
+    </div>
+    <div class="highlight">
+      <span class="highlight-num">vi</span>
+      <h3>Original details</h3>
+      <p>Woodwork, leaded glass, brass hardware, the upstairs clawfoot tub.</p>
+    </div>
+  </div>
+</section>
+
+<div class="image-break" style="background-image:url('https://images.pexels.com/photos/1486974/pexels-photo-1486974.jpeg?auto=compress&cs=tinysrgb&w=2400');"></div>
+
+<section id="neighborhood" class="neighborhood">
+  <div class="neigh-grid">
+    <div>
+      <h2>The <span class="it">neighborhood</span>.</h2>
+      <p>Dundee. Tree-lined streets, a walkable commercial strip, and one of Omaha's oldest planned neighborhoods.</p>
+    </div>
+    <div class="places">
+      <div class="place">
+        <div class="place-time">2 min</div>
+        <div>
+          <h4>Goldberg's</h4>
+          <p>Burgers and beer.</p>
+        </div>
+      </div>
+      <div class="place">
+        <div class="place-time">5 min</div>
+        <div>
+          <h4>Underwood Avenue</h4>
+          <p>Coffee, books, ice cream.</p>
+        </div>
+      </div>
+      <div class="place">
+        <div class="place-time">8 min</div>
+        <div>
+          <h4>Memorial Park</h4>
+          <p>Open lawns, Fourth of July fireworks.</p>
+        </div>
+      </div>
+      <div class="place">
+        <div class="place-time">3 min</div>
+        <div>
+          <h4>UNMC</h4>
+          <p>University of Nebraska Medical Center.</p>
+        </div>
+      </div>
+      <div class="place">
+        <div class="place-time">6 min</div>
+        <div>
+          <h4>Old Market</h4>
+          <p>Downtown Omaha.</p>
+        </div>
+      </div>
+      <div class="place">
+        <div class="place-time">1 blk</div>
+        <div>
+          <h4>Dundee Elementary</h4>
+          <p>Across the street.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <div class="contact-header">
+      <h2>Come <span class="it">see it</span>.</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="agent-photo" style="background-image:url('https://images.pexels.com/photos/3760263/pexels-photo-3760263.jpeg?auto=compress&cs=tinysrgb&w=1200');"></div>
+        <div class="agent-name">James <span class="it">Holloway</span></div>
+        <div class="agent-title">Listing Agent · Holloway &amp; Co.</div>
+        <div class="agent-contact">
+          <div>(402) 555 - 0294</div>
+          <div>james@hollowayco.example</div>
+          <div>NE License 20120458</div>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('This is a demo form. In a real listing, this would email the agent.');">
+        <h3>Schedule a visit</h3>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" />
+        </div>
+        <div class="form-group">
+          <label for="when">When works?</label>
+          <select id="when" name="when">
+            <option>This weekend</option>
+            <option>Weekday evening</option>
+            <option>Open to suggestions</option>
+            <option>Just curious</option>
+          </select>
+        </div>
+        <button type="submit" class="form-submit">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="num">312</span> South 51st · Holloway &amp; Co.</div>
+    <div>© 2026 · Site by GroundRise Studio</div>
+  </div>
+  <div class="spec-note">
+    <strong>Concept design / portfolio piece.</strong> Fictional sales presentation built for portfolio purposes by GroundRise Studio. Address, agent, photos, and listing details are illustrative. Imagery from Pexels.
+  </div>
+</footer>
+
+</body>
+</html>
